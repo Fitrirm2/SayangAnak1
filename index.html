@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SayangAnak - Asisten Pengasuhan Usia 0–6 Tahun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-gray-800 min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+      <button onclick="bukaHalaman('beranda')" class="flex items-center gap-2 font-extrabold text-xl cursor-pointer">
+        <img src="images/logo.png" alt="Logo" class="w-8 h-8 object-contain scale-150" onerror="this.style.display='none'">
+        <span class="text-[#F59E0B]">Sayang<span class="text-[#2BB5A8]">Anak</span></span>
+      </button>
+      <nav class="hidden md:flex gap-8 text-sm font-semibold text-gray-600">
+        <button onclick="bukaHalaman('beranda')" data-nav="beranda" class="nav-link text-[#2BB5A8] font-bold hover:text-[#2BB5A8] transition cursor-pointer">Beranda</button>
+        <button onclick="bukaHalaman('tentang')" data-nav="tentang" class="nav-link hover:text-[#2BB5A8] transition cursor-pointer">Tentang Kami</button>
+        <button onclick="bukaHalaman('fitur')" data-nav="fitur" class="nav-link hover:text-[#2BB5A8] transition cursor-pointer">Fitur</button>
+        <button onclick="bukaHalaman('ebook')" data-nav="ebook" class="nav-link hover:text-[#2BB5A8] transition cursor-pointer">E-Book</button>
+        <button onclick="bukaHalaman('kontak')" data-nav="kontak" class="nav-link hover:text-[#2BB5A8] transition cursor-pointer">Kontak</button>
+        <a href="auth.html?mode=login" class="nav-link hover:text-[#2BB5A8] transition cursor-pointer">Masuk</a>      
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA PER HALAMAN -->
+  <main class="flex-1 flex flex-col justify-center">
+
+    <!-- 1. BERANDA -->
+    <section id="beranda" class="page-section flex-1 flex items-center bg-gradient-to-r from-[#FFF5E6] via-[#FFFDF9] to-[#E3F6F5] py-12 px-6">
+      <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-10 items-center">
+        <div data-aos="fade-right">
+          <h1 class="text-3xl md:text-5xl font-extrabold text-[#F59E0B] leading-tight">
+            Halo, AyBun! <br />
+            <span class="text-[#FBBF24]">Selamat Datang di SayangAnak</span>
+          </h1>
+          <p class="mt-2 text-[#2BB5A8] text-base leading-relaxed max-w-md">Asisten Digital Pengasuhan Anak 0-6 Tahun</p>
+          <p class="mt-4 text-gray-600 text-base leading-relaxed max-w-md"> Referensi pengasuhan terpercaya untuk mendampingi masa emas anak usia 0–6 tahun. Lengkap dengan panduan stimulasi sesuai standar STPPA, resep MPASI bergizi, hingga misi seru bersama Ayah.
+          </p>
+          <div class="mt-8">
+            <a href="auth.html" class="inline-block px-8 py-3.5 rounded-full bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold shadow-lg transition hover:-translate-y-0.5">
+              Daftar Sekarang
+            </a>
+          </div>
+        </div>
+        <div class="flex justify-center" data-aos="fade-left" data-aos-delay="150">
+          <img src="images/hero.png" alt="Ilustrasi Keluarga SayangAnak" class="w-80 md:w-[430px] h-auto object-contain scale-[1.25]">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG KAMI -->
+    <section id="tentang" class="page-section hidden py-14 px-6 max-w-6xl mx-auto text-center">
+      <div data-aos="fade-down">
+        <h2 class="text-3xl font-extrabold text-[#2BB5A8]">Tentang Kami</h2>
+        <p class="text-[#F687B3] font-semibold mt-1">Kenali SayangAnak Lebih Dekat</p>
+        <p class="mt-4 text-sm md:text-base text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          SayangAnak adalah asisten referensi digital berbasis website yang hadir untuk mendampingi Ayah dan Bunda dalam mengasuh serta memantau tumbuh kembang anak usia 0–6 tahun di rumah. Berlandaskan Standar Tingkat Pencapaian Perkembangan Anak (STPPA) dan gizi seimbang, kami menjembatani kolaborasi pengasuhan antara Ibu dan Ayah secara praktis, kredibel, dan mudah diakses kapan saja.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mt-10">
+        <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="100">
+          <div class="w-24 h-24 rounded-full bg-orange-50 border-2 border-dashed border-orange-200 flex items-center justify-center p-3 mb-4 overflow-hidden">
+            <img src="images/stimulasi.png" alt="Stimulasi" class="w-full h-full object-contain scale-150">
+          </div>
+          <h3 class="font-bold text-gray-800 text-sm">Stimulasi untuk Anak Usia 0-6 Tahun</h3>
+          <p class="text-xs text-gray-500 mt-2">Referensi kegiatan stimulasi untuk anak usia 0-6 tahun sesuai dengan STPPA.</p>
+        </div>
+        <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="200">
+          <div class="w-24 h-24 rounded-full bg-teal-50 border-2 border-dashed border-teal-200 flex items-center justify-center p-3 mb-4 overflow-hidden">
+            <img src="images/kolaborasi.png" alt="Kolaborasi" class="w-full h-full object-contain scale-150">
+          </div>
+          <h3 class="font-bold text-gray-800 text-sm">Kolaborasi Ayah & Bunda</h3>
+          <p class="text-xs text-gray-500 mt-2">Menghadirkan fitur khusus stimulasi bersama ayah, agar ayah selalu aktif terlibat.</p>
+        </div>
+        <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="300">
+          <div class="w-24 h-24 rounded-full bg-amber-50 border-2 border-dashed border-amber-200 flex items-center justify-center p-3 mb-4 overflow-hidden">
+            <img src="images/mpasi.png" alt="MPASI" class="w-full h-full object-contain scale-150">
+          </div>
+          <h3 class="font-bold text-gray-800 text-sm">MPASI & Artikel</h3>
+          <p class="text-xs text-gray-500 mt-2">Referensi berbagai MPASI dan artikel bacaan yang bisa digunakan ayah dan ibu.</p>
+        </div>
+        <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="400">
+          <div class="w-24 h-24 rounded-full bg-pink-50 border-2 border-dashed border-pink-200 flex items-center justify-center p-3 mb-4 overflow-hidden">
+            <img src="images/praktis.png" alt="Praktis" class="w-full h-full object-contain scale-150">
+          </div>
+          <h3 class="font-bold text-gray-800 text-sm">Praktis & Mudah Digunakan</h3>
+          <p class="text-xs text-gray-500 mt-2">Akses langsung lewat browser tanpa instal, lengkap dengan e-book panduan teknis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FITUR UTAMA -->
+    <section id="fitur" class="page-section hidden flex-1 flex items-center py-12 px-6 bg-[#E6F7F5]">
+      <div class="max-w-6xl mx-auto w-full grid md:grid-cols-4 gap-8 items-center">
+        <div class="md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left" data-aos="fade-right">
+          <div>
+            <h2 class="text-3xl font-extrabold text-[#2BB5A8]">Fitur</h2>
+            <p class="text-[#F59E0B] font-bold mt-1">Fitur Utama SayangAnak</p>
+            <p class="text-sm text-gray-600 mt-3">Pendampingan digital terbaik untuk Ayah dan Bunda Usia 0–6 Tahun.</p>
+          </div>
+          <div class="mt-4 w-full flex justify-center md:justify-start">
+            <img src="images/fitur-ayah.png" alt="Ayah dan Anak" class="w-60 md:w-64 h-auto object-contain scale-[1.75]">
+          </div>
+        </div>
+
+        <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="50">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-1.png" alt="Tumbuh Kembang" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">Cek Tumbuh Kembang Anak</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#38B2AC] hover:opacity-90 transition">View Detail →</a>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="120">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-2.png" alt="Stimulasi" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">Stimulasi Anak</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#F687B3] hover:opacity-90 transition">View Detail →</a>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="190">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-3.png" alt="Ruang Ayah" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">Ruang Ayah</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#F6AD55] hover:opacity-90 transition">View Detail →</a>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="260">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-4.png" alt="MPASI" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">MPASI & Nutrisi</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#68D391] hover:opacity-90 transition">View Detail →</a>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="330">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-5.png" alt="Artikel" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">Artikel</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#ECC94B] hover:opacity-90 transition">View Detail →</a>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="400">
+            <div class="w-24 h-24 rounded-2xl bg-gray-50 flex items-center justify-center p-2 mb-4">
+              <img src="images/fitur-6.png" alt="Keluhan" class="w-full h-full object-contain scale-150">
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm h-10 flex items-center">Keluhan</h3>
+            <a href="auth.html" class="mt-4 w-full py-2 rounded-full text-white text-xs font-bold bg-[#63B3ED] hover:opacity-90 transition">View Detail →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. E-BOOK PANDUAN -->
+    <section id="ebook" class="page-section hidden py-12 px-6 max-w-6xl mx-auto w-full">
+      <div class="text-center mb-8" data-aos="fade-down">
+        <h2 class="text-3xl font-extrabold text-[#2BB5A8]">E-Book</h2>
+        <p class="text-[#63B3ED] font-semibold mt-1">E-Book Penggunaan Website</p>
+        <p class="text-xs text-gray-500 mt-1">Pelajari cara mudah memaksimalkan seluruh fitur SayangAnak untuk mendampingi tumbuh kembang si kecil.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-3" data-aos="fade-right">
+          <div class="bg-[#63B3ED] text-white p-4 rounded-2xl shadow-sm">
+            <h4 class="font-bold text-sm">1. Pendahuluan</h4>
+            <p class="text-xs mt-1">Visi, misi, tujuan, manfaat, sasaran pengguna, serta ketentuan akses perangkat SayangAnak.</p>
+          </div>
+          <div class="bg-[#68D391] text-white p-4 rounded-2xl shadow-sm">
+            <h4 class="font-bold text-sm">2. Panduan Memulai</h4>
+            <p class="text-xs mt-1">Langkah praktis membuka website lewat browser, mendaftar akun baru, hingga login.</p>
+          </div>
+          <div class="bg-[#F6AD55] text-white p-4 rounded-2xl shadow-sm">
+            <h4 class="font-bold text-sm">3. Panduan Fitur Utama</h4>
+            <p class="text-xs mt-1">Cara pakai fitur Data Anak, Stimulasi STPPA, Misi Ayah, MPASI & Nutrisi, Artikel, serta Keluhan & Solusi.</p>
+          </div>
+          <div class="bg-[#F687B3] text-white p-4 rounded-2xl shadow-sm">
+            <h4 class="font-bold text-sm">4. Penutup & Layanan</h4>
+            <p class="text-xs mt-1">Bantuan rangkuman panduan serta informasi kontak tim bantuan jika AyBun menemui kendala.</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-6" data-aos="fade-left" data-aos-delay="150">
+          <img src="images/ebook-cover.png" alt="Cover E-Book" class="w-64 md:w-72 h-auto mx-auto object-contain">
+          <a href="dokumen/Panduan-SayangAnak.pdf" download="E-Book-Panduan-SayangAnak.pdf" class="inline-block px-8 py-2.5 rounded-full bg-[#ECC94B] hover:bg-amber-400 text-white font-bold text-sm shadow transition hover:-translate-y-0.5">
+            Unduh E-Book
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONTAK & FOOTER -->
+    <section id="kontak" class="page-section hidden flex-1 flex flex-col justify-between pt-12 bg-gradient-to-r from-[#FFF5E6] via-[#FFFDF9] to-[#E3F6F5]">
+      <div class="my-auto max-w-4xl w-full mx-auto px-6" data-aos="zoom-in">
+        <div class="bg-[#4FD1C5] rounded-3xl p-8 md:p-10 text-white flex flex-col md:flex-row justify-between items-center gap-6 shadow-md">
+          <div>
+            <h3 class="text-2xl md:text-3xl font-extrabold leading-snug">
+              Ada Pertanyaan? <br /> Hubungi Kami
+            </h3>
+            <div class="mt-5 space-y-3 text-sm font-medium">
+              <div class="flex items-center gap-3">
+                <img src="images/email.png" alt="Email" class="w-8 h-8 rounded-full bg-white flex items-center justify-center object-contain" onerror="this.style.display='none'">
+                <span>sayanganak.id@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="images/instagram.png" alt="Instagram" class="w-8 h-8 rounded-full bg-white flex items-center justify-center object-contain" onerror="this.style.display='none'">
+                <span>@sayanganak.id</span>
+              </div>
+            </div>
+          </div>
+          <img src="images/cs.png" alt="Customer Service" class="w-52 h-52 object-contain scale-[1.75]">
+        </div>
+      </div>
+
+      <!-- Bar Bawah -->
+      <footer class="mt-10 bg-[#E6F7F5] py-5 text-center text-xs text-gray-600 border-t border-teal-100">
+        <p class="font-semibold text-gray-700">© 2026 SayangAnak. Hak Cipta Dilindungi.</p>
+        <p class="mt-1">
+          Quick links: 
+          <button onclick="bukaHalaman('beranda')" class="hover:text-[#2BB5A8] cursor-pointer">Beranda</button> | 
+          <button onclick="bukaHalaman('tentang')" class="hover:text-[#2BB5A8] cursor-pointer">Tentang Kami</button> | 
+          <button onclick="bukaHalaman('fitur')" class="hover:text-[#2BB5A8] cursor-pointer">Fitur</button> | 
+          <button onclick="bukaHalaman('ebook')" class="hover:text-[#2BB5A8] cursor-pointer">E-Book</button> | 
+          <button onclick="bukaHalaman('kontak')" class="hover:text-[#2BB5A8] cursor-pointer">Kontak</button>
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
