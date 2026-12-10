@@ -38,7 +38,7 @@
         </button>
       </div>
 
-      <!-- 2. IDENTITAS USER + TOMBOL KELUAR DEKAT NAMA USER -->
+      <!-- 2. IDENTITAS USER -->
       <div id="user-card-box" class="mt-3 p-2.5 sm:p-3 rounded-2xl bg-white/70 border border-white shadow-2xs transition-all">
         <div class="flex items-center gap-2.5">
           <div id="user-avatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#FBBF24] text-white font-extrabold text-base flex items-center justify-center shadow-sm shrink-0 ring-2 ring-white">
@@ -53,18 +53,13 @@
           </div>
         </div>
 
-        <!-- Baris Edit Nama & Keluar tepat di bawah Nama User -->
-        <div class="mt-2 pt-2 border-t border-teal-100/80 flex items-center justify-between gap-1.5 text-[10px] text-gray-500">
-          <button onclick="event.stopPropagation(); ubahNamaSupabase();" class="sidebar-hide-on-collapse text-[#2BB5A8] font-bold hover:underline cursor-pointer">Edit Nama</button>
-          <button id="logout-btn" onclick="event.stopPropagation()" title="Keluar" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-red-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer mx-auto sm:mx-0">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-            <span class="sidebar-hide-on-collapse">Keluar</span>
-          </button>
+        <div class="sidebar-hide-on-collapse mt-2 pt-2 border-t border-teal-100/80 flex items-center justify-between text-[10px] text-gray-500">
+          <span id="profile-joined">Sejak -</span>
+          <button onclick="event.stopPropagation(); ubahNamaSupabase();" class="text-[#2BB5A8] font-bold hover:underline cursor-pointer">Edit Nama</button>
         </div>
-        <p id="profile-joined" class="sidebar-hide-on-collapse text-[9px] text-gray-400 mt-1.5 truncate">Sejak -</p>
       </div>
 
-      <!-- 3. DAFTAR NAVIGASI MENU KAPSUL GLASSY -->
+      <!-- 3. DAFTAR NAVIGASI MENU -->
       <nav class="mt-4 space-y-1.5 flex-1 overflow-y-auto pr-0.5">
         <p class="sidebar-hide-on-collapse px-3 text-[10px] font-extrabold uppercase tracking-wider text-gray-400 mb-1.5">Menu Utama</p>
 
@@ -103,13 +98,22 @@
           <span class="sidebar-hide-on-collapse truncate">Keluhan</span>
         </button>
       </nav>
+
+    </div>
+
+    <!-- 4. TOMBOL KELUAR  -->
+    <div class="p-3 sm:p-4 pt-3 mt-auto border-t border-white/70 shrink-0">
+      <button id="logout-btn" onclick="event.stopPropagation()" title="Keluar" class="menu-item w-full flex items-center justify-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-red-600 bg-red-50/80 hover:bg-red-100 transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <span class="sidebar-hide-on-collapse truncate">Keluar</span>
+      </button>
     </div>
   </aside>
 
-  <!-- Overlay redup khusus layar HP saat sidebar melebar -->
+  <!-- Overlay -->
   <div id="sidebar-mobile-backdrop" onclick="toggleGlassySidebar()" class="hidden md:hidden fixed inset-0 bg-black/25 backdrop-blur-[1px] z-30"></div>
 
-  <!-- AREA KONTEN UTAMA SEBELAH KANAN -->
+  <!-- AREA KONTEN UTAMA -->
   <main id="main-content" class="flex-1 min-w-0 p-3 sm:p-6 md:p-8 overflow-y-auto max-md:pl-[5.25rem]">
     
     <!-- HEADER HALAMAN -->

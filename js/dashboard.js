@@ -49,7 +49,7 @@ function klikAreaSidebar(e) {
   }
 }
 
-// Otomatis langsung tertutup (mode ikon bulat) begitu dashboard dibuka
+// Otomatis sidebar mengecil
 terapkanTampilanSidebar(true);
 
 function bukaTab(tabId, judul, subjudul, elemenBtn) {
@@ -60,6 +60,7 @@ function bukaTab(tabId, judul, subjudul, elemenBtn) {
   const sedangTutup = window.innerWidth < 768 ? true : (sidebar && sidebar.classList.contains('is-collapsed'));
 
   document.querySelectorAll('.menu-item').forEach(btn => {
+    if (btn.id === 'logout-btn') return; // <-- TAMBAHKAN BARIS INI
     btn.className = 'menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-gray-600 hover:bg-white/60 transition cursor-pointer';
   });
   elemenBtn.className = 'menu-item active-glass w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer';
