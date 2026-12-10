@@ -1,13 +1,15 @@
 AOS.init({ duration: 600, easing: 'ease-out-cubic', once: false });
 
-//SIDEBAR
+// SIDEBAR
 function terapkanTampilanSidebar(sedangTutup) {
   const sidebar = document.getElementById('glass-sidebar');
+  const backdrop = document.getElementById('sidebar-mobile-backdrop');
   if (!sidebar) return;
 
   if (sedangTutup) {
     sidebar.classList.add('is-collapsed');
     sidebar.style.width = '4.5rem';
+    if (backdrop) backdrop.classList.add('hidden');
     sidebar.querySelectorAll('.sidebar-hide-on-collapse').forEach(el => el.style.display = 'none');
     sidebar.querySelectorAll('.menu-item').forEach(btn => {
       btn.style.justifyContent = 'center';
@@ -20,6 +22,7 @@ function terapkanTampilanSidebar(sedangTutup) {
   } else {
     sidebar.classList.remove('is-collapsed');
     sidebar.style.width = '';
+    if (backdrop) backdrop.classList.remove('hidden');
     sidebar.querySelectorAll('.sidebar-hide-on-collapse').forEach(el => el.style.display = '');
     sidebar.querySelectorAll('.menu-item').forEach(btn => {
       btn.style.justifyContent = '';
@@ -54,7 +57,7 @@ function bukaTab(tabId, judul, subjudul, elemenBtn) {
   document.getElementById('page-subtitle').textContent = subjudul;
 
   const sidebar = document.getElementById('glass-sidebar');
-  const sedangTutup = sidebar && sidebar.classList.contains('is-collapsed');
+  const sedangTutup = window.innerWidth < 768 ? true : (sidebar && sidebar.classList.contains('is-collapsed'));
 
   document.querySelectorAll('.menu-item').forEach(btn => {
     btn.className = 'menu-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-gray-600 hover:bg-white/60 transition cursor-pointer';
@@ -340,27 +343,6 @@ let currentUser = null;
 document.getElementById('today-date').textContent = new Date().toLocaleDateString('id-ID', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
 });
-
-function bukaTab(tabId, judul, subjudul, elemenBtn) {
-  document.getElementById('page-title').textContent = judul;
-  document.getElementById('page-subtitle').textContent = subjudul;
-
-  document.querySelectorAll('.menu-item').forEach(btn => {
-    btn.className = 'menu-item w-full flex items-center gap-2.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-50 text-left transition cursor-pointer';
-  });
-  elemenBtn.className = 'menu-item w-full flex items-center gap-2.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E6F7F5] text-[#2BB5A8] text-left transition cursor-pointer';
-
-  document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
-  const targetPanel = document.getElementById(tabId);
-  if (targetPanel) {
-    targetPanel.querySelectorAll('[data-aos]').forEach(el => el.classList.remove('aos-animate'));
-    targetPanel.classList.remove('hidden');
-    setTimeout(() => {
-      targetPanel.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
-      if (tabId === 'tab-anak') renderSemuaDataAnak();
-    }, 60);
-  }
-}
 
 function hitungChecklist() {
   const semua = document.querySelectorAll('#daily-checklist input[type="checkbox"]');
@@ -659,7 +641,7 @@ function renderSemuaDataAnak() {
     selectEl.innerHTML = `<option value="">Belum ada profil anak</option>`;
     btnHapus.classList.add('hidden');
     avatarEl.textContent = '?';
-    infoEl.textContent = 'Pantau timbuh kembang si kecil sesuai standar WHO';
+    infoEl.textContent = 'Pantau tumbuh kembang si kecil sesuai standar WHO';
   } else {
     selectEl.innerHTML = daftarAnak.map(a => `<option value="${a.id}" ${a.id === anakAktifId ? 'selected' : ''}>${a.nama} (${a.jk})</option>`).join('');
     btnHapus.classList.remove('hidden');
